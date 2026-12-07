@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Used on Day 5-7 to show the other person's cursor inside the code editor */
+.remote-cursor {
+  background: rgba(239, 68, 68, 0.35);
+  border-left: 2px solid #ef4444;
+}
