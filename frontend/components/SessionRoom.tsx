@@ -7,10 +7,11 @@ import { useSessionSocket } from "@/hooks/useSessionSocket";
 import { api } from "@/lib/api";
 import type { Profile, SessionInfo } from "@/lib/types";
 import CodeEditor from "@/components/CodeEditor";
+import ChatPanel from "@/components/ChatPanel";
 
 // Day 3-5 version: presence + start/end. The editor, chat and video are added on the next days.
 export default function SessionRoom({ session, me }: { session: SessionInfo; me: Profile }) {
-    const { socket, connected, joined, peer, status, ended, replaced, error } = useSessionSocket(
+    const { socket, connected, joined, peer, messages, status, ended, replaced, error } = useSessionSocket(
     session.id,
     session.status
   );
@@ -67,9 +68,13 @@ export default function SessionRoom({ session, me }: { session: SessionInfo; me:
           )}
         </section>
         <aside className="flex min-h-0 flex-col gap-3">
-          <div className="rounded-lg border border-dashed border-slate-700 p-4 text-sm text-slate-500">
-            Chat and video are added on Day 8-11.
-          </div>
+                    <ChatPanel
+            socket={socket}
+            sessionId={session.id}
+            me={me}
+            messages={messages}
+            disabled={!connected || !joined}
+          />
         </aside>
       </main>
     </div>
