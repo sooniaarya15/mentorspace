@@ -6,10 +6,11 @@ import SessionHeader from "@/components/SessionHeader";
 import { useSessionSocket } from "@/hooks/useSessionSocket";
 import { api } from "@/lib/api";
 import type { Profile, SessionInfo } from "@/lib/types";
+import CodeEditor from "@/components/CodeEditor";
 
 // Day 3-5 version: presence + start/end. The editor, chat and video are added on the next days.
 export default function SessionRoom({ session, me }: { session: SessionInfo; me: Profile }) {
-  const { connected, peer, status, ended, replaced, error } = useSessionSocket(
+    const { socket, connected, joined, peer, status, ended, replaced, error } = useSessionSocket(
     session.id,
     session.status
   );
@@ -57,8 +58,19 @@ export default function SessionRoom({ session, me }: { session: SessionInfo; me:
       {error && <div className="bg-red-600 py-1 text-center text-sm">{error}</div>}
       {actionError && <div className="bg-red-600 py-1 text-center text-sm">{actionError}</div>}
 
-      <main className="flex flex-1 items-center justify-center p-6 text-center text-slate-400">
-        Session room is working. The code editor, chat and video are added on the next days.
+            <main className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto p-3 lg:grid-cols-3">
+        <section className="min-h-[360px] lg:col-span-2">
+          {joined ? (
+            <CodeEditor socket={socket} sessionId={session.id} initial={joined} />
+          ) : (
+            <div className="flex h-full items-center justify-center text-slate-400">Joining...</div>
+          )}
+        </section>
+        <aside className="flex min-h-0 flex-col gap-3">
+          <div className="rounded-lg border border-dashed border-slate-700 p-4 text-sm text-slate-500">
+            Chat and video are added on Day 8-11.
+          </div>
+        </aside>
       </main>
     </div>
   );
