@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthProvider";
 import type { Role } from "@/lib/types";
 
@@ -21,13 +21,13 @@ export default function Protected({
 }) {
   const { session, profile, loading } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
 
   useEffect(() => {
     if (!loading && !session) {
-      router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+      // window.location is read only in the browser, so Next.js does not block the page render
+      router.replace(`/login?next=${encodeURIComponent(window.location.pathname)}`);
     }
-  }, [loading, session, router, pathname]);
+  }, [loading, session, router]);
 
   if (loading || !session) return <FullScreenMessage text="Loading..." />;
   if (!profile) {
