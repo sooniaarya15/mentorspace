@@ -1,20 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import ChatPanel from "@/components/ChatPanel";
+import CodeEditor from "@/components/CodeEditor";
 import RoomNotice from "@/components/RoomNotice";
 import SessionHeader from "@/components/SessionHeader";
+import VideoPanel from "@/components/VideoPanel";
 import { useSessionSocket } from "@/hooks/useSessionSocket";
+import { useWebRTC } from "@/hooks/useWebRTC";
 import { api } from "@/lib/api";
 import type { Profile, SessionInfo } from "@/lib/types";
-import CodeEditor from "@/components/CodeEditor";
-import ChatPanel from "@/components/ChatPanel";
 
-// Day 3-5 version: presence + start/end. The editor, chat and video are added on the next days.
+// Final version: presence + shared code editor + chat + video call.
 export default function SessionRoom({ session, me }: { session: SessionInfo; me: Profile }) {
-    const { socket, connected, joined, peer, messages, status, ended, replaced, error } = useSessionSocket(
-    session.id,
-    session.status
-  );
+  const { socket, connected, joined, peer, messages, status, ended, replaced, error } =
+    useSessionSocket(session.id, session.status);
+  const { localStream, remoteStream, connState, mediaError } = useWebRTC(socket, session.id);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -54,12 +55,14 @@ export default function SessionRoom({ session, me }: { session: SessionInfo; me:
         onEnd={() => run("end")}
       />
       {!connected && !error && (
-        <div className="bg-amber-500 py-1 text-center text-sm text-black">Connecting...</div>
+        <div className="bg-amber-500 py-1 text-center text-sm text-black">
+          Connection lost. Reconnecting...
+        </div>
       )}
       {error && <div className="bg-red-600 py-1 text-center text-sm">{error}</div>}
       {actionError && <div className="bg-red-600 py-1 text-center text-sm">{actionError}</div>}
 
-            <main className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto p-3 lg:grid-cols-3">
+      <main className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto p-3 lg:grid-cols-3">
         <section className="min-h-[360px] lg:col-span-2">
           {joined ? (
             <CodeEditor socket={socket} sessionId={session.id} initial={joined} />
@@ -68,7 +71,14 @@ export default function SessionRoom({ session, me }: { session: SessionInfo; me:
           )}
         </section>
         <aside className="flex min-h-0 flex-col gap-3">
-                    <ChatPanel
+          <VideoPanel
+            localStream={localStream}
+            remoteStream={remoteStream}
+            connState={connState}
+            peerName={peer?.name}
+            mediaError={mediaError}
+          />
+          <ChatPanel
             socket={socket}
             sessionId={session.id}
             me={me}
