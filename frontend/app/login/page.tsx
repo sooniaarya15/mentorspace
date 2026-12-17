@@ -20,7 +20,6 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
 
-    // Check the fields before calling Supabase
     const emailProblem = validateEmail(email);
     const passwordProblem = password ? null : "Password is required.";
     setEmailError(emailProblem);
