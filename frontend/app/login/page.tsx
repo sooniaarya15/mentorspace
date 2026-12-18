@@ -20,6 +20,7 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
 
+    // Check the fields before calling Supabase
     const emailProblem = validateEmail(email);
     const passwordProblem = password ? null : "Password is required.";
     setEmailError(emailProblem);
@@ -57,24 +58,24 @@ export default function LoginPage() {
         <h1 className="text-2xl font-bold">Log in</h1>
 
         <div>
-                    <PasswordInput
-            placeholder="Password"
-            value={password}
-            onChange={setPassword}
-            hasError={!!passwordError}
-            autoComplete="current-password"
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            maxLength={100}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputClass(!!emailError)}
           />
           {emailError && <p className="mt-1 text-xs text-red-400">{emailError}</p>}
         </div>
 
         <div>
-          <input
-            type="password"
+          <PasswordInput
             placeholder="Password"
             value={password}
-            maxLength={72}
-            onChange={(e) => setPassword(e.target.value)}
-            className={inputClass(!!passwordError)}
+            onChange={setPassword}
+            hasError={!!passwordError}
+            autoComplete="current-password"
           />
           {passwordError && <p className="mt-1 text-xs text-red-400">{passwordError}</p>}
         </div>
