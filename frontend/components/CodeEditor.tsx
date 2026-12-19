@@ -19,7 +19,7 @@ type CursorMessage = {
   position: { lineNumber: number; column: number };
 };
 
-const SEND_DELAY_MS = 100; // throttle: at most one code update every 100 ms
+const SEND_DELAY_MS = 100; 
 
 export default function CodeEditor({ socket, sessionId, initial }: Props) {
   const editorRef = useRef<EditorInstance | null>(null);
@@ -31,7 +31,6 @@ export default function CodeEditor({ socket, sessionId, initial }: Props) {
   const cursorTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [language, setLanguage] = useState(initial.language);
 
-  // Put text that came from the other person into the editor (without sending it back)
   const applyRemoteCode = useCallback((code: string) => {
     const editor = editorRef.current;
     if (!editor) {
@@ -43,7 +42,7 @@ export default function CodeEditor({ socket, sessionId, initial }: Props) {
     applyingRemote.current = true;
     const position = editor.getPosition();
     editor.setValue(code);
-    if (position) editor.setPosition(position); // keep my cursor where it was
+    if (position) editor.setPosition(position); 
     applyingRemote.current = false;
     latestCode.current = code;
   }, []);
