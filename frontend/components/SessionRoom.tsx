@@ -11,7 +11,6 @@ import { useWebRTC } from "@/hooks/useWebRTC";
 import { api } from "@/lib/api";
 import type { Profile, SessionInfo } from "@/lib/types";
 
-// Final version: presence + shared code editor + chat + video call.
 export default function SessionRoom({ session, me }: { session: SessionInfo; me: Profile }) {
   const { socket, connected, joined, peer, messages, status, ended, replaced, error } =
     useSessionSocket(session.id, session.status);
