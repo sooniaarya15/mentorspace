@@ -22,7 +22,6 @@ async function getUserFromToken(token) {
   };
 }
 
-// Express middleware: requires "Authorization: Bearer <jwt>"
 async function authMiddleware(req, res, next) {
   try {
     const header = req.headers.authorization || '';
