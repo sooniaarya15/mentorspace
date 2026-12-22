@@ -30,7 +30,6 @@ const io = new Server(server, { cors: { origin: origins, methods: ['GET', 'POST'
 // Sockets: JWT check + all handlers inside src/socket/handlers are loaded automatically
 const manager = setupSocket(io);
 
-// REST API for sessions
 app.use('/api/sessions', sessionsRouter(manager));
 
 server.listen(PORT, () => {

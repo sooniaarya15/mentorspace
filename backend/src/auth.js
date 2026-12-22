@@ -1,6 +1,5 @@
 const supabase = require('./supabase');
 
-// Verifies a Supabase JWT and returns { id, name, role, email } or null.
 async function getUserFromToken(token) {
   if (!token) return null;
 
