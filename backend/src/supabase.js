@@ -8,7 +8,6 @@ if (!url || !serviceKey) {
   process.exit(1);
 }
 
-// Service role client: bypasses Row Level Security. Never send this key to the browser.
 module.exports = createClient(url, serviceKey, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
