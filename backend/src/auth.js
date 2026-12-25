@@ -35,7 +35,6 @@ async function authMiddleware(req, res, next) {
   }
 }
 
-// Express middleware: only allow one role (mentor or student)
 function requireRole(role) {
   return (req, res, next) => {
     if (req.user && req.user.role === role) return next();
