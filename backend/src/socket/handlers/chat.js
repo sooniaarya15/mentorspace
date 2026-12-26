@@ -1,6 +1,5 @@
 const MAX_MESSAGE_LENGTH = 2000;
 
-// Session chat: messages are saved in the database and sent to everyone in the room
 function register(io, socket, manager) {
   const user = socket.data.user;
 
